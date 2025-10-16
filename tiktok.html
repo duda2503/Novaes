@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clone TikTok Básico</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 60px); /* deixar espaço pro rodapé */
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-info {
+      position: absolute;
+      bottom: 80px;
+      left: 15px;
+      right: 100px;
+      /* textos de usuário e descrição */
+    }
+    .video-info .username {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .video-info .description {
+      font-size: 14px;
+      color: #ccc;
+    }
+    .actions {
+      position: absolute;
+      right: 15px;
+      bottom: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .actions button {
+      background: none;
+      border: none;
+      color: #fff;
+      margin-bottom: 20px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .actions button span {
+      display: block;
+      font-size: 14px;
+      margin-top: 5px;
+      color: #fff;
+    }
+    .footer-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #111;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-top: 1px solid #333;
+    }
+    .footer-nav button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="video-wrapper">
+    <video id="video" src="seu-video.mp4" autoplay loop muted></video>
+
+    <div class="video-info">
+      <div class="username">@usuario_exemplo</div>
+      <div class="description">Descrição do vídeo #exemplo #vídeo</div>
+    </div>
+
+    <div class="actions">
+      <button id="like-btn">❤️ <span id="like-count">123</span></button>
+      <button id="comment-btn">💬 <span id="comment-count">45</span></button>
+      <button id="share-btn">↗️ <span>Share</span></button>
+    </div>
+  </div>
+
+  <div class="footer-nav">
+    <button id="home-btn">Home</button>
+    <button id="search-btn">Search</button>
+    <button id="create-btn">Create</button>
+    <button id="inbox-btn">Inbox</button>
+    <button id="profile-btn">Profile</button>
+  </div>
+
+  <script>
+    // JavaScript simples para clicar no like
+    const likeBtn = document.getElementById('like-btn');
+    const likeCountSpan = document.getElementById('like-count');
+    let likes = parseInt(likeCountSpan.innerText);
+
+    likeBtn.addEventListener('click', () => {
+      likes++;
+      likeCountSpan.innerText = likes;
+      likeBtn.style.color = 'red';
+    });
+
+    // Você pode fazer algo parecido para comentário, compartilhar, etc.
+  </script>
+
+</body>
+</html>
